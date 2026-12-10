@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>차량 DB 관리자 (VehicleDB.exe) 사용 설명서</title>
+  <style>
+    :root {
+      --navy: #0D2137;
+      --navy-2: #16324F;
+      --cyan: #00A8E8;
+      --bg: #F1F5F9;
+      --card: #FFFFFF;
+      --text: #1E293B;
+      --muted: #64748B;
+      --border: #CBD5E1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Malgun Gothic", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .layout {
+      display: flex;
+      min-height: 100vh;
+    }
+    aside {
+      width: 260px;
+      background: var(--navy);
+      color: #E2E8F0;
+      padding: 24px 18px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      flex-shrink: 0;
+    }
+    aside h1 {
+      font-size: 18px;
+      margin: 0 0 6px;
+      color: #FFFFFF;
+    }
+    aside .sub {
+      font-size: 12px;
+      color: #94A3B8;
+      margin-bottom: 22px;
+    }
+    nav a {
+      display: block;
+      color: #CBD5E1;
+      text-decoration: none;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      margin-bottom: 4px;
+      transition: background 0.15s, color 0.15s;
+    }
+    nav a:hover {
+      background: var(--navy-2);
+      color: #FFFFFF;
+    }
+    main {
+      flex: 1;
+      max-width: 1060px;
+      padding: 28px 34px 60px;
+      margin: 0 auto;
+    }
+    .hero {
+      background: linear-gradient(135deg, var(--navy), var(--navy-2));
+      color: #FFFFFF;
+      border-left: 6px solid var(--cyan);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 6px 18px rgba(13, 33, 55, 0.14);
+    }
+    .hero .kicker {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: var(--cyan);
+      font-weight: 700;
+    }
+    .hero h2 {
+      margin: 6px 0 8px;
+      font-size: 24px;
+    }
+    .hero p {
+      margin: 0;
+      color: #CBD5E1;
+      font-size: 14px;
+    }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    section h3 {
+      margin: 0 0 12px;
+      font-size: 17px;
+      color: var(--navy);
+      border-bottom: 2px solid #E2E8F0;
+      padding-bottom: 8px;
+    }
+    .fig-box {
+      text-align: center;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin: 14px 0 18px;
+    }
+    .fig-box img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    .fig-cap {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 13.5px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 9px 11px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--navy);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+    tbody tr:nth-child(even) {
+      background: #F8FAFC;
+    }
+    .badge {
+      display: inline-block;
+      background: #E0F2FE;
+      color: #0369A1;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    code {
+      background: #F1F5F9;
+      color: #0F172A;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: Consolas, monospace;
+      font-size: 12.5px;
+    }
+    .warn {
+      background: #FFF7ED;
+      border-left: 4px solid #F97316;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      color: #7C2D12;
+      margin-top: 14px;
+    }
+    @media (max-width: 860px) {
+      .layout { flex-direction: column; }
+      aside { width: 100%; height: auto; position: static; }
+      main { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside>
+      <h1>차량 DB 관리자</h1>
+      <div class="sub">VehicleDB.exe v2.0.1 사용 설명서</div>
+      <nav>
+        <a href="#files">📁 파일 · 폴더 구성</a>
+        <a href="#overview">🖥️ 메인 화면 구성 (①~④)</a>
+        <a href="#shortcuts">⌨️ 주요 단축키 및 메뉴</a>
+        <a href="#pgadmin">🗄️ PostgreSQL / pgAdmin 4 연동</a>
+        <a href="#workflow">🧭 표준 작업 절차 (5단계)</a>
+      </nav>
+    </aside>
+    <main>
+      <div class="hero">
+        <div class="kicker">TECHNICAL USER GUIDE · VEHICLE DATABASE MANAGER</div>
+        <h2>차량 DB 관리자 (VehicleDB.exe) 사용 설명서</h2>
+        <p>특수차량 측정 데이터 폴더(<code>VehicleDB</code>)와 PostgreSQL(<code>vehicle2</code>) 데이터베이스를 한 화면에서 관리하고, CSV 그래프 비교 및 엑셀·PDF 보고서를 출력하는 가이드입니다.</p>
+      </div>
+
+      <section id="files">
+        <h3>📁 프로그램 파일 · 폴더 구성 한눈에 보기 (VehicleDB_Manager 단독 구성)</h3>
+        <table>
+          <thead><tr><th>파일 · 폴더명</th><th>구분</th><th>역할 및 상세 설명</th></tr></thead>
+          <tbody>
+            <tr><td><b>VehicleDB.exe</b></td><td><span class="badge">단일 실행파일</span></td><td>차량 측정 데이터 폴더와 PostgreSQL(<code>vehicle2</code>) 테이블을 통합 관리하고 보고서를 출력합니다.</td></tr>
+            <tr><td><b>ui_main.py / db.py / scanner.py 등</b></td><td><span class="badge">메인 소스</span></td><td>PySide6 GUI, PostgreSQL 연동, 폴더 스캔, 파일·폴더명 동기화, CSV 그래프 및 보고서 출력 소스.</td></tr>
+            <tr><td><b>install.bat / run.bat</b></td><td><span class="badge">설치 · 실행</span></td><td>Python 환경에서 필수 패키지를 자동 설치하고 프로그램을 실행하는 스크립트.</td></tr>
+            <tr><td><b>Build_VehicleDB_exe.bat / VehicleDB.spec</b></td><td><span class="badge">EXE 빌드</span></td><td><code>VehicleDB_Manager</code> 폴더 단독으로 <code>VehicleDB.exe</code> 단일 실행 파일을 빌드합니다.</td></tr>
+            <tr><td><b>requirements.txt / README.md</b></td><td><span class="badge">패키지 · 안내</span></td><td>차량 DB 관리자 전용 필수 패키지 목록 및 설치·실행 안내 문서.</td></tr>
+            <tr><td><b>프로그램 사용 설명서.pdf / .html</b></td><td><span class="badge">사용 설명서</span></td><td><code>F1</code> 단축키로 열리는 PDF 설명서 및 브라우저 열람용 오프라인 HTML 설명서.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="overview">
+        <h3>🖥️ 메인 화면 구성 (구역 ①~④)</h3>
+        <p><code>VehicleDB.exe</code>를 실행하면 인접한 측정 데이터 폴더(<code>VehicleDB</code>)와 PostgreSQL 데이터베이스를 연동해 차량별 평가 이력과 측정 파일을 한 화면에서 관리할 수 있습니다. 상단 <b>[변환 → DataToChart]</b> 메뉴를 누르면 데이터 변환·분석기(<code>DataToChart.exe</code>)가 즉시 실행됩니다.</p>
+        <div class="fig-box">
+          <img src="data:image/png;base64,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ZMlnZ/102rez5s7vccphf9ti09ie2Ee123PUI5PefP/TNb8nqa07f+HibTucveZzBgCAaqIczhMbRdHHz9xev+7vh8mBoG2z5SaNG9R/9Nk32my3ZWwk9vnJ7//fNz+c3DHd5sQAAEBIEZs6lLTtli1LG+laVWOfeGnsEy/9aebRX8plzpCqXp3aT9x+xYgHnznrilt/mT2vVnb2phs27XvOiSd13NfqAgCAanF0YgAAACgXNcpnNgAAALD2iVgAAACCIWIBAAAIhogFAAAgGCIWAACAYIhYAAAAgiFiAQAACEZmRd8BKH+FBYVzFixevNQ5kAEAoFKrX6dWVlaN3OzsjBoZZbyJiKUKmrNgUf3cjLq5tfOLakRRWV8M1dPsuQsaNahX0fciDNaVdeV55TUYCu9X1pXnlddgWGbNXVC7Vn7jBnXKOH3GgsVGq6hqvpsxp1nD2vlFNWM/Ltxt+4q+RwAAQLK673wY++otiqKN128YlY19YqmafhuDLaZgAQCgclq9z+o2J6aqykh8VcS+4yGVTc7KzrqyrtYGzyvryvOqYnkNWleeVxUo9lm9+L/PTV6lGxqJpcpSsAAAUGnFx5myD95r7Y7EzluweObshfn5Bat6QygXtWtl187NbtaorMciMgYLAABrW/OGtVKvnDlnafpb1X3nw9XYonjVIvaL736pWytr282bZ2X+fsgcWMcWLVk+a+7Cz7+asdVm61v5AABQ2do19bcrrdm1FbHzFiyuWytr802axH78snXrcrwfUEat8vLq5DaqUbPGvAVL1quXW8nXW+fzB0ZR9MCQyxKv3OGw7suXr/h00qioOrll9BNjn3jxPxNui/3Y9+Yxb3/w6YtjB8V+7Nr7pnemfhafeL89dhze75z+w+5749//jU/Tf9h94555LT7NVptt/PiIfvkFBdsdclbvs44/5agDosAtXrL07x3PTbzm0Vv7duox4Pare1x/x7g227YecEGX4r8Bv87Zt/PFJc7hlQduaN7kj8P63XDXI0+99M4b426O/dh/2H1vT/3suXuvi6qoo7r3//yr72KXD9tvt7a7bnfRwLteeeCGLhffsPuOf+3X8+T4lH1vHvPex3nxVZH0YzVx4XV3TnztvaQrYy+9xGmm//jzY8P7xq855twBm27Q7KY+Z0VV1OFn9vti+g+J11xx9onHHLL3Dod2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AAAABEPEAgAAEAwRCwAAQDBELAAAAMEQsQAAAARDxAIAABAMEQsAAEAwRCwAAADBELEAAAAEQ8QCAAAQDBELAABAMEQsAAAAwRCxAAAABEPEAgAAEAwRCwAAQDBELAAAAMEQsQAAAARDxAIAABAMEQsAAEAwRCwAAADBELEAAAAEQ8QCAAAQDBELAABAMEQsAAAAwRCxAAAABEPEAgAAEAwRCwAAQDBELAAAAMEQsQAAAARDxAIAABAMEQsAAEAwRCwAAADBELEAAAAEQ8QCAAAQDBELAABAMEQsAAAAwRCxAAAABEPEAgAAEAwRCwAAQDBELAAAAMEQsQAAAARDxAIAABAMEQsAAEAwRCwAAADBELEAAAAEQ8QCAAAQDBELAABAMEQsAAAAwRCxAAAABEPEAgAAEAwRCwAAQDBELAAAAMEQsQAAAARDxAIAABAMEQsAAEAwRCwAAADBELEAAAAEQ8QCAAAQDBELAABAMEQsAAAAwRCxAAAABEPEAgAAEAwRCwAAQDBELAAAAMEQsQAAAARDxAIAABAMEQsAAEAwRCwAAADBELEAAAAEQ8QCAAAQDBELAABAMEQsAAAAwRCxAAAABEPEAgAAEAwRCwAAQDBELAAAAMEQsQAAAARDxAIAABAMEQsAAEAwRCwAAADBELEAAAAEQ8QCAAAQDBELAABAMEQsAAAAwRCxAAAABEPEAgAAEAwRCwAAQDBELAAAAMEQsQAAAARDxAIAABAMEQsAAEAwRCwAAADBELEAAAAEQ8QCAAAQDBELAABAMEQsAAAAwRCxAAAABEPEAgAAEAwRCwAAQDBELAAAAMEQsQAAAARDxAIAABAMEQsAAEAwRCwAAADBELEAAAAEQ8QCAAAQDBELAABAMEQsAAAAwRCxAAAABEPEAgAAEAwRCwAAQDBELAAAAMEQsQAAAARDxAIAABAMEQsAAEAwRCwAAADBELEAAAAEQ8QCAAAQDBELAABAMEQsAAAAwRCxAAAABEPEAgAAEAwRCwAAQDBELAAAAMEQsQAAAARDxAIAABAMEQsAAEAwRCwAAADBELEAAAAEQ8QCAAAQDBELAABAMEQsAAAAwRCxAAAABEPEAgAAEAwRCwAAQDBELAAAAMEQsQAAAARDxAIAABAMEQsAAEAwRCwAAADBELEAAAAEQ8QCAAAQDBELAABAMEQsAAAAwRCxAAAABEPEAgAAEAwRCwAAQDBELAAAAMEQsQAAAARDxAIAABAMEQsAAEAwRCwAAADBELEAAAAEQ8QCAAAQDBELAABAMEQsAAAAwRCxAAAABEPEAgAAEAwRCwAAQDBELAAAAMEQsQAAAARDxAIAABAMEQsAAEAwRCwAAADBELEAAAAEQ8QCAAAQDBELAABAMEQsAAAAwRCxAAAABEPEAgAAEAwRCwAAQDBELAAAAMEQsQAAAARDxAIAABAMEQsAAEAwRCwAAADBELEAAAAEQ8QCAAAQDBELAABAMEQsAAAAwRCxAAAABEPEAgAAEAwRCwAAQDBELAAAAMEQsQAAAARDxAIAABAMEQsAAEAwRCwAAADBELEAAAAEQ8QCAAAQDBELAABAMEQsAAAAwRCxAAAABEPEAgAAEAwRCwAAQDBELAAAAMEQsQAAAARDxAIAABAMEQsAAEAwRCwAAADBELEAAAAEQ8QCAAAQDBELAABAMEQsAAAAwRCxAAAABEPEAgAAEAwRCwAAQDBELAAAAMEQsQAAAARDxAIAABAMEQsAAEAwRCwAAADBELEAAAAEQ8QCAAAQDBELAABAMEQsAAAAwRCxAAAABEPEAgAAEAwRCwAAQDBELAAAAMEQsQAAAARDxAIAABAMEQsAAEAwRCwAAADBELEAAAAEQ8QCAAAQDBELAABAMEQsAAAAwRCxAAAABEPEAgAAEAwRCwAAQDBELAAAAMEQsQAAAARDxAIAABAMEQsAAEAwRCwAAADBELEAAAAEQ8QCAAAQDBELAABAMEQsAAAAwRCxAAAABEPEAgAAEAwRCwAAQDBELAAAAMEQsQAAAARDxAIAABAMEQsAAEAwRCwAAADBELEAAAAEQ8QCAAAQDBELAABAMEQsAAAAwRCxAAAABEPEAgAAEAwRCwAAQDBELAAAAMEQsQAAAARDxAIAABAMEQsAAEAwRCwAAADBELEAAAAEQ8QCAAAQDBELAABAMEQsAAAAwRCxAAAABEPEAgAAEAwRCwAAQDBELAAAAMEQsQAAAARDxAIAABAMEQsAAEAwRCwAAADBELEAAAAEQ8QCAAAQDBELAABAMEQsAAAAwRCxAAAABEPEAgAAEAwRCwAAQDBELAAAAMEQsQAAAARDxAIAABAMEQsAAEAwRCwAAADBELEAAAAEQ8QCAAAQDBELAABAMEQsAAAAwRCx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" alt="VehicleDB.exe 메인 화면 구성" />
+          <div class="fig-cap">그림 1. VehicleDB.exe 메인 화면 구성 (구역 ①~④)</div>
+        </div>
+        <table>
+          <thead><tr><th style="width:70px;">번호</th><th style="width:180px;">화면 영역</th><th>주요 기능 및 사용 방법</th></tr></thead>
+          <tbody>
+            <tr><td><b>①</b></td><td><b>상단 메뉴 모음</b></td><td>DB 연결, 폴더 업데이트(스캔), 검색·필터(<code>Ctrl+F</code>), 엑셀/PDF 내보내기, <b>[변환 → DataToChart]</b> 실행, 사용 설명서(<code>F1</code>) 등 핵심 기능을 실행합니다.</td></tr>
+            <tr><td><b>②</b></td><td><b>왼쪽 폴더 탐색 트리</b></td><td>차종 그룹(예: <code>11_믹서트럭</code>, <code>12_사다리차</code>)과 차량별 id 폴더를 계층 구조로 표시합니다. 항목을 클릭하면 가운데 목록이 해당 그룹으로 즉시 필터링됩니다.</td></tr>
+            <tr><td><b>③</b></td><td><b>가운데 차량 목록 표</b></td><td>PostgreSQL <code>vehicle2</code> 테이블의 차량 정보(id, 차량명, 제조사, 대상, 구분, DBC, 평가일, 차수, 파일명 등)를 표시합니다. 셀을 수정하면 DB와 실제 폴더·파일명이 동시에 변경되며, 행을 더블클릭하면 상세·그래프 창에서 CSV 시계열을 바로 비교할 수 있습니다.</td></tr>
+            <tr><td><b>④</b></td><td><b>하단 상태 표시줄</b></td><td>현재 연결된 DB 상태, 전체/정상/경고/오류 차량 수, 표시 행 수 및 점검 결과 건수를 실시간으로 안내합니다.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="shortcuts">
+        <h3>⌨️ 주요 단축키 및 상단 메뉴 요약</h3>
+        <table>
+          <thead><tr><th style="width:200px;">메뉴 / 단축키</th><th style="width:160px;">기능명</th><th>설명</th></tr></thead>
+          <tbody>
+            <tr><td><code>Ctrl + U</code></td><td><b>업데이트</b></td><td>폴더를 다시 스캔해 새 자료를 DB에 바로 반영하고 경로를 최신화합니다.</td></tr>
+            <tr><td><code>F5</code></td><td><b>새로고침</b></td><td>DB와 로컬 폴더 상태를 다시 읽어 화면을 최신으로 갱신합니다.</td></tr>
+            <tr><td><code>Ctrl + F</code></td><td><b>검색 · 필터</b></td><td>차량명, 제조사, 평가일, 파일명 등으로 목록에서 원하는 행을 빠르게 찾습니다.</td></tr>
+            <tr><td><code>Ctrl + G</code> / 행 더블클릭</td><td><b>그래프 보기</b></td><td>선택한 행의 CSV 시계열 그래프, CSV 미리보기, 파일 정보 상세 창을 엽니다.</td></tr>
+            <tr><td><b>변환 → DataToChart</b></td><td><b>분석기 실행</b></td><td>인접한 <code>VehicleDB_Analysis</code> 폴더의 <code>DataToChart.exe</code>(또는 <code>blf_gui_app.py</code>)를 바로 엽니다.</td></tr>
+            <tr><td><code>F1</code></td><td><b>사용 설명서 열기</b></td><td>현재 폴더의 <code>프로그램 사용 설명서.pdf</code>를 기본 PDF 뷰어로 엽니다.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="pgadmin">
+        <h3>🗄️ PostgreSQL / pgAdmin 4 연동 구조</h3>
+        <p><code>VehicleDB.exe</code>와 <b>pgAdmin 4</b>는 PC에 설치된 동일한 PostgreSQL 서버(기본 포트 <code>5432</code>, DB: <code>vehicle</code>)를 실시간으로 공유합니다. 실제 측정 원본 파일(<code>.vsb/.blf/.csv/.xlsx</code>)은 로컬 <code>VehicleDB</code> 폴더에 보관되고, 파일 메타데이터와 변경 이력은 DB의 <code>vehicle2</code> 및 <code>vehicle2_log</code> 테이블에 기록됩니다.</p>
+        <table>
+          <thead><tr><th style="width:160px;">연동 항목</th><th>VehicleDB.exe 처리 방식</th><th>사용 시 유의 사항</th></tr></thead>
+          <tbody>
+            <tr><td><b>접속 정보 공유</b></td><td>호스트 <code>localhost</code>, 포트 <code>5432</code>, DB <code>vehicle</code>, 사용자 <code>postgres</code>로 접속합니다.</td><td>pgAdmin 4 서버 Connection 설정과 동일한 비밀번호를 입력합니다.</td></tr>
+            <tr><td><b>테이블 자동 생성</b></td><td>첫 연결 시 <code>vehicle2</code> 및 <code>vehicle2_log</code> 테이블이 없으면 자동으로 생성합니다.</td><td>pgAdmin 4의 <code>vehicle → Schemas → public → Tables</code>에서 즉시 조회 가능합니다.</td></tr>
+            <tr><td><b>폴더·DB 동시 수정</b></td><td>앱 표에서 값을 수정하면 DB, 폴더명, 파일명이 함께 변경되고 이력이 기록됩니다.</td><td>pgAdmin 4에서 SQL로 직접 수정하면 폴더명이 안 바뀌므로 앱에서 수정을 권장합니다.</td></tr>
+            <tr><td><b>화면 동기화</b></td><td><code>데이터 → 업데이트</code> 또는 <code>F5</code>를 누르면 DB와 폴더 변경 사항이 즉시 반영됩니다.</td><td>외부에서 파일을 추가·수정한 뒤에는 반드시 업데이트/F5로 동기화해 주세요.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="workflow">
+        <h3>🧭 VehicleDB.exe 표준 작업 절차 (5단계)</h3>
+        <table>
+          <thead><tr><th style="width:80px;">단계</th><th style="width:190px;">작업명</th><th>상세 진행 방법</th></tr></thead>
+          <tbody>
+            <tr><td><span class="badge">1단계</span></td><td><b>초기 DB 연결</b></td><td><code>VehicleDB.exe</code> 실행 후 <b>[데이터 → DB 연결]</b>을 열어 PostgreSQL 접속 정보를 입력합니다. 비밀번호는 Windows 자격 증명에 안전하게 저장되어 다음부터 자동 로그인됩니다.</td></tr>
+            <tr><td><span class="badge">2단계</span></td><td><b>루트 폴더 지정 및 업데이트</b></td><td>측정 데이터가 보관된 <code>VehicleDB</code> 루트 폴더를 지정하고 <b>[업데이트]</b>(<code>Ctrl+U</code>)를 누르면, 폴더 내 모든 차종·차량 폴더를 자동 스캔해 DB 목록을 최신화합니다.</td></tr>
+            <tr><td><span class="badge">3단계</span></td><td><b>폴더·파일명 규칙 점검</b></td><td><b>[점검 → 점검 결과]</b>를 실행하면 이름 규칙 위반, 중복 ID, DB-폴더 불일치 항목을 한눈에 찾아 수정할 수 있습니다.</td></tr>
+            <tr><td><span class="badge">4단계</span></td><td><b>CSV 그래프 비교 및 내보내기</b></td><td>목록에서 차량 행을 선택해 더블클릭하면 그래프 탭에서 CSV 시계열을 바로 비교할 수 있으며, <b>[파일 → 엑셀로 내보내기 / PDF 보고서]</b>로 출력할 수 있습니다.</td></tr>
+            <tr><td><span class="badge">5단계</span></td><td><b>DataToChart 연계</b></td><td>원본 <code>.vsb / .blf</code> 변환이나 상세 2중 축 엑셀 차트·연료비 분석이 필요하면 상단 <b>[변환 → DataToChart]</b> 메뉴로 분석기를 실행합니다.</td></tr>
+          </tbody>
+        </table>
+        <div class="warn">
+          <b>⚠️ 파일 잠금 주의 사항</b><br />
+          <code>VehicleDB.exe</code>에서 차량 정보를 수정해 폴더·파일 이름을 변경할 때 해당 파일이나 폴더가 엑셀/탐색기에 열려 있으면 이름 변경이 차단될 수 있습니다. 작업 전 열려 있는 동일 엑셀 파일을 먼저 닫아 주세요.
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
